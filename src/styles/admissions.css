@@ -1,0 +1,118 @@
+/* Admissions page form styles */
+
+.admissions {
+  padding: 48px 0;
+}
+
+.admissions__title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  color: var(--brand-blue);
+}
+
+.admissions__intro {
+  margin: 0 0 24px 0;
+  color: var(--muted);
+}
+
+.admissions__form {
+  width: 100%;
+  max-width: 960px; /* wider to allow two columns */
+  display: grid;
+  grid-template-columns: 1fr; /* mobile */
+  gap: 16px; /* spacing between fields */
+}
+
+@media (min-width: 768px) {
+  .admissions__form {
+    grid-template-columns: 1fr 1fr; /* two columns on desktop */
+    column-gap: 20px;
+    row-gap: 16px;
+  }
+}
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field--full { grid-column: 1 / -1; }
+
+.form-label { font-weight: 600; color: var(--text); }
+.form-help { color: var(--muted); font-size: 12px; }
+.form-error { color: var(--brand-red); font-size: 13px; margin-top: -2px; }
+
+.admissions__control {
+  width: 100%;
+  padding: 12px 14px; /* ~p-2 */
+  border: 1px solid #e0e6ef; /* ~border */
+  border-radius: 8px; /* ~rounded */
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.admissions__control::placeholder {
+  color: #9aa7b8;
+}
+
+.admissions__control:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(10, 26, 68, 0.15);
+}
+
+.admissions__control.has-error {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+}
+
+.admissions__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admissions__submit {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--brand-red); /* switched to brand red */
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(198, 40, 40, 0.2);
+  transition: transform 0.05s ease, box-shadow 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.admissions__submit:hover {
+  background: #a31f1f; /* darker red */
+  box-shadow: 0 6px 14px rgba(198, 40, 40, 0.3);
+}
+
+.admissions__submit:active {
+  transform: translateY(1px);
+}
+
+.admissions__status {
+  margin-top: 16px;
+}
+
+/* Alerts */
+.alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.alert--success {
+  background: #e6f6ea;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+}
+.alert--error {
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+}
+
+/* Compact on very small screens */
+@media (max-width: 420px) {
+  .admissions__title { font-size: 22px; }
+  .admissions__form { gap: 12px; }
+}
